@@ -87,6 +87,40 @@ input,textarea{width:100%;border:1px solid var(--line);background:var(--card);co
 @media(max-width:760px){#wal{position:static}}
 @media(max-width:760px){#pill{display:none}}
 #wq.done{background:#17803d}
+/* Điện thoại: ghim khung bánh ở trên, chỉ phần nguyên liệu cuộn */
+@media(max-width:760px){
+html{overflow:hidden}
+body{--sa:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));height:calc(100vh - var(--sa));height:calc(100dvh - var(--sa));grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#stageWrap{padding:6px}#stage{max-width:calc(47vh*600/560);max-width:calc(47dvh*600/560)}
+aside{min-height:0;padding-top:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#wal{position:sticky;top:0;margin:0 -16px 12px;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.wr{flex:none;display:grid;grid-template-columns:auto auto;gap:2px 6px;align-items:baseline;font-size:12px}.wr b{font-size:20px}.wr small{grid-column:1/-1;margin:0;text-align:left;font-size:11px}
+#wq{flex:1;min-width:0;margin:0;padding:10px 6px;font-size:13px}
+aside{padding-bottom:16px}#go{position:static}
+#snd{top:auto;bottom:8px;width:34px;height:34px;font-size:15px}#cap{max-width:98%}
+#toast{bottom:14px}
+input,textarea{font-size:16px}
+}
+/* ===== nhân vật, màn nhập tên, selfie ===== */
+#jn,#sf{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:55;padding:10px}#jn[hidden],#sf[hidden]{display:none}
+#jn .rvc{width:min(600px,100%);padding:16px 18px 18px}
+.jt{font:800 24px/1.15 'Baloo 2','Be Vietnam Pro',sans-serif;margin:0 0 10px}.jl{font-weight:700;margin:12px 0 6px}
+.jr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}.jr input{font-size:16px;padding:10px}
+.jg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.av{border:0}.jg button{border:3px solid transparent;border-radius:14px;padding:0;cursor:pointer;overflow:hidden;aspect-ratio:1;display:block}
+.jg button.on{border-color:#c4161c;box-shadow:0 0 0 2px #fff inset}.jg svg{width:100%;height:100%}
+.jg button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+#jgo{margin-top:14px}#jgo:disabled,#jgo[aria-disabled=true]{background:#b9b9b9;color:#333}
+#jm{min-height:20px;margin-top:8px;font-weight:700;color:#c4161c;font-size:13px}
+#me{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #7a2217;padding:0;overflow:hidden;cursor:pointer}#me svg{width:100%;height:100%}
+#wn i{font-style:normal;color:var(--fg);font-weight:700}
+.sfc{width:min(430px,100%,calc((100vh - 110px)*.8));width:min(430px,100%,calc((100dvh - 110px)*.8));display:flex;flex-direction:column;gap:10px}
+#sfv{position:relative;border-radius:16px;overflow:hidden;background:#fff;line-height:0;box-shadow:0 10px 40px #0008}#sfv svg,#sfv img{width:100%;height:auto;display:block;touch-action:auto;-webkit-touch-callout:default}
+#sfn{position:absolute;inset:0;display:grid;place-items:center;font:800 150px/1 'Baloo 2',sans-serif;color:#fff;text-shadow:0 5px 0 #7a2217,0 0 24px #0008}
+#sfv.fl::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .55s ease-out forwards}@keyframes fl{to{opacity:0}}
+.sfb{display:flex;gap:8px}.sfb button{flex:1;border:0;border-radius:12px;padding:13px 8px;font:700 15px 'Be Vietnam Pro',sans-serif;cursor:pointer;background:#fff;color:#7a2217}.sfb button.p{background:#c4161c;color:#fff}.sfb button:disabled{opacity:.6}
+#sft{color:#fff;text-align:center;font-size:13px;line-height:1.4;min-height:18px}
+@media(max-width:760px){#wn i,#wn br{display:none}#wal{gap:9px}.wr{grid-template-columns:auto auto auto}#me{grid-row:1/3;align-self:center;margin-right:2px}.wr small{grid-column:2/-1}}
 </style>
 </head>
 <body>
@@ -441,7 +475,7 @@ const ks=$('#rvks');ks.innerHTML=[0,1,2,3,4].map(i=>`<span>★</span>`).join('')
 const feed=()=>{$('#rvfeed').innerHTML=rvFeed.map((f,i)=>`<div class="rvf"><span class="av">${f[0][0]}</span><b>${f[0]}</b> <small>· ${f[3]}</small><div class="stars s"><span class="on">${'★'.repeat(f[1])}</span>${'★'.repeat(5-f[1])}</div><div>${f[2]}</div><button type="button" data-i="${i}">👍 Hữu ích (<span>${f[4]}</span>)</button></div>`).join('');$('#rvfeed').querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=rvFeed[+b.dataset.i];b.classList.toggle('on');f[4]+=b.classList.contains('on')?1:-1;b.querySelector('span').textContent=f[4];sfx('pop')})};feed();
 $('#rvst').querySelectorAll('button').forEach(b=>b.onclick=()=>{my=+b.dataset.k+1;$('#rvst').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',i<my));$('#rvlb').textContent=RVL[my-1];$('#rvgo').disabled=false;sfx('star'+(my-1))});
 $('#rvtg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.textContent;tags.has(t)?tags.delete(t):tags.add(t);b.classList.toggle('on');sfx('tick')});
-$('#rvgo').onclick=()=>{const nm=($('#from').value||'Bạn').trim(),tx=($('#rvtx').value.trim()||sc.t)+(tags.size?' #'+[...tags].join(' #'):'');rvFeed.unshift([nm,my,tx,'Vừa xong',0]);rvAvg=(rvAvg*rvN+my)/(rvN+1);rvN++;$('#rvavg').textContent=rvAvg.toFixed(1);$('#rvcnt').textContent=rvN;feed();$('#rvgo').disabled=true;$('#rvgo').textContent='Đã đăng ✓ Cảm ơn bạn!';sfx('fanfare')};
+$('#rvgo').onclick=()=>{const nm=($('#from').value||(me&&me.n)||'Bạn').trim(),tx=($('#rvtx').value.trim()||sc.t)+(tags.size?' #'+[...tags].join(' #'):'');rvFeed.unshift([nm,my,tx,'Vừa xong',0]);rvAvg=(rvAvg*rvN+my)/(rvN+1);rvN++;$('#rvavg').textContent=rvAvg.toFixed(1);$('#rvcnt').textContent=rvN;feed();$('#rvgo').disabled=true;$('#rvgo').textContent='Đã đăng ✓ Cảm ơn bạn!';sfx('fanfare')};
 $('#rvx').onclick=()=>{r.hidden=true;sfx('tick')}}
 // ---- khởi tạo
 $('#scene2').innerHTML='<rect x="-1500" y="-1500" width="3600" height="1847" fill="#fbf1de"/><rect x="-1500" y="347" width="3600" height="1800" fill="#d6b184"/><rect x="-1500" y="345" width="3600" height="6" fill="#b88e5e"/><g id="sTable"></g><g id="sChair"></g><g id="sDrink"></g>';
@@ -551,7 +585,7 @@ $('#coffee').insertAdjacentHTML('beforeend',`<g id="cfNote" style="display:none"
 $('#coffee').insertAdjacentHTML('afterbegin',`<image id="icePile" href="${AS.ice.s}" x="30" y="400" width="150" height="${(150/AS.ice.a).toFixed(1)}"/>`);
 // ===== TRẢ LỜI CÂU HỎI KIẾM TIỀN, MUA NGUYÊN LIỆU =====
 // Muốn đổi giá: sửa các số dưới đây (đơn vị: nghìn đồng). QPAY là tiền thưởng mỗi câu đúng.
-const QPAY=1,LOAF=5,
+const QPAY=2,LOAF=5,
 PRICE={pate:5,mayo:2,ket:2,cs:2,soy:1,bacon:8,shrimp:10,tempura:12,chick:10,beef:12,pork:10,egg:6,saus:7,pmeat:8,bmeat:10,fish:7,let:2,redon:1,onion:1,tom:2,chi:1,cuc:1,pick:2,rr:1,cil:1,sc:1},
 PCF={c:8,d:3,m:3,ice:1},
 PDR={'Cà phê sữa đá':15,'Bạc xỉu':18,'Cà phê đen đá':12,'Cà phê muối':14};
@@ -563,7 +597,7 @@ const QS=[
 [1,"Quy mô của quá trình đô thị hóa ở Thành phố Hồ Chí Minh thể hiện rõ nhất qua yếu tố nào?",["Diện tích đất nông nghiệp ngày càng mở rộng","Tỷ lệ dân số đô thị cao và không gian đô thị liên tục mở rộng","Số lượng làng nghề truyền thống tăng đột biến","Mật độ dân số ở vùng trung tâm giảm mạnh"],1],
 [1,"Đặc điểm nào sau đây KHÔNG phải là đặc điểm của đô thị hóa ở Thành phố Hồ Chí Minh?",["Tốc độ nhanh","Quy mô lớn","Chỉ tập trung ở vùng ven","Có sự lan tỏa mạnh mẽ"],2],
 [1,"Sự ra đời của các khu đô thị mới như Phú Mỹ Hưng, Thủ Thiêm thể hiện hình thức đô thị hóa nào?",["Đô thị hóa tự phát","Đô thị hóa theo quy hoạch hiện đại","Đô thị hóa nông nghiệp","Đô thị hóa tạm thời"],1],
-[1,"Quá trình đô thị hóa ở Thành phố Hồ Chí Minh có sự lan tỏa mạnh từ lõi trung tâm ra những khu vực nào, vốn là các huyện ngoại thành của Thành phố trước ngày 1/7/2025?",["Bình Chánh, Củ Chi, Hóc Môn, Nhà Bè","Biên Hòa, Long Thành, Nhơn Trạch, Trảng Bom","Gò Vấp, Bình Thạnh, Tân Bình, Phú Nhuận","Vũng Tàu, Bà Rịa, Thủ Dầu Một, Dĩ An"],0],
+[1,"Vùng ngoại thành nào của Thành phố Hồ Chí Minh đang đô thị hóa nhanh?",["Củ Chi, Hóc Môn, Bình Chánh, Nhà Bè","Biên Hòa, Long Thành, Nhơn Trạch, Trảng Bom","Gò Vấp, Bình Thạnh, Tân Bình, Phú Nhuận","Sài Gòn, Bến Thành, Tân Định, Chợ Lớn"],0],
 [1,"Theo địa giới hành chính hiện nay, đô thị hóa ở Thành phố Hồ Chí Minh còn kết nối hạ tầng và kinh tế lan tỏa ra các tỉnh, thành phố giáp ranh nào?",["TP. Huế, tỉnh Quảng Trị","TP. Đồng Nai, tỉnh Tây Ninh","TP. Cần Thơ, tỉnh An Giang","TP. Đà Nẵng, tỉnh Quảng Ngãi"],1],
 [1,"Tác động tích cực nào sau đây của đô thị hóa đối với kinh tế Thành phố Hồ Chí Minh?",["Làm giảm thu hút đầu tư nước ngoài (FDI)","Hạn chế sự phát triển của ngành dịch vụ","Thúc đẩy chuyển dịch cơ cấu kinh tế theo hướng công nghiệp – dịch vụ, tạo nhiều việc làm","Làm giảm chất lượng hạ tầng giao thông"],2],
 [1,"Tình trạng nào sau đây là tác động tiêu cực về hạ tầng do quá trình đô thị hóa nhanh chóng gây ra tại Thành phố Hồ Chí Minh?",["Dư thừa nhà ở xã hội","Quá tải hạ tầng: ùn tắc giao thông, ngập nước đô thị, thiếu hụt nhà ở","Đường giao thông luôn thông thoáng vào giờ cao điểm","Hệ thống trường học không còn học sinh"],1],
@@ -680,6 +714,133 @@ if(ok){okQ.push(id);saveQ();sfx('ding');$('#qf').textContent=`Chính xác! Bạn
 money();cap();$('#qm').textContent=vnd(bal());$('#qc').textContent=`Đúng ${okQ.length}/${QS.length} câu`;$('#qi').style.width=okQ.length/QS.length*100+'%';const n=$('#qn');n.style.visibility='';n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}
 function resetAll(){if(busy)return;okQ=[];spent=0;queue=shuf(QS.map((_,i)=>i));cfCost=0;cf=cf0();if(mode==='coffee')setMode('bread');noDrink();re_();saveQ();closeQ()}
 function re_(){phase='build';loafOn=false;ACT.restart()}
+// chọn món khác thì tự cất chai sốt đang cầm (nút −, hoàn tác, xoay không tính)
+$('aside').addEventListener('click',e=>{if(!tool||e.target.closest('.mn'))return;const b=e.target.closest('.t,#combos .chip,#oDrink .chip,#modes button');if(b&&b.id!=='t_'+tool){tool=null;toolShow()}},true);
+// ===== 10 NHÂN VẬT (5 nam, 5 nữ): vẽ bằng SVG, tâm khuôn mặt ở (0,0) =====
+const AV=[
+{n:'Bạn nam tóc rẽ ngôi, áo trắng khăn quàng đỏ',bg:'#bfe3f2',sk:'#f3c9a2',h:'#231815',w:66,
+ front:h=>`<path d="M-50 -4C-60 -52 -28 -68 4 -64C40 -64 58 -36 50 -2C46 -18 40 -28 30 -34C8 -22 -22 -24 -36 -32C-44 -24 -47 -14 -50 -4Z" fill="${h}"/>`,
+ top:'#ffffff',wear:'scarf'},
+{n:'Bạn nam tròn trịa đeo kính, áo sọc vàng',bg:'#ffd9a8',sk:'#e2a878',h:'#1d1512',w:86,fx:56,
+ front:h=>`<path d="M-55 -10C-58 -48 -30 -60 0 -60S58 -48 55 -10C50 -24 44 -32 36 -36C12 -42 -12 -42 -36 -36C-44 -32 -50 -24 -55 -10Z" fill="${h}"/>`,
+ top:'#f7b92b',wear:'stripe',glass:'#2b2b2e'},
+{n:'Bạn nam tóc xoăn, da ngăm, đeo tai nghe',bg:'#ffe58a',sk:'#8d5a3a',h:'#191211',w:70,
+ front:h=>[[-44,-24,17],[-34,-44,18],[-14,-56,19],[10,-57,19],[32,-46,18],[45,-26,16],[-22,-36,14],[4,-40,15],[26,-34,13]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${h}"/>`).join(''),
+ top:'#149a8c',wear:'hood',phones:'#e8443a'},
+{n:'Bạn nam tóc dựng, tàn nhang, áo bóng rổ',bg:'#c9e6c0',sk:'#fad7b8',h:'#5a3218',w:60,fx:46,
+ front:h=>`<path d="M-48 -6L-56 -34L-42 -34L-46 -58L-26 -48L-20 -74L-4 -54L12 -76L20 -52L42 -64L38 -40L56 -38L48 -6C44 -20 38 -28 28 -32C8 -26 -14 -26 -28 -32C-38 -28 -44 -20 -48 -6Z" fill="${h}"/>`,
+ top:'#ef6a1f',wear:'jersey',freck:1,patch:1},
+{n:'Bạn nam đội nón lá, quàng khăn rằn',bg:'#cfe0a6',sk:'#c98d5f',h:'#1b1412',w:70,
+ front:h=>`<path d="M-50 2C-54 -22 -46 -34 -34 -38L34 -38C46 -34 54 -22 50 2C46 -10 42 -16 34 -20L-34 -20C-42 -16 -46 -10 -50 2Z" fill="${h}"/>`,
+ top:'#6b4430',wear:'ran',hat:1},
+{n:'Bạn nữ tóc dài, áo dài trắng, băng đô',bg:'#f9c9d4',sk:'#f6d0ad',h:'#1c1312',w:58,g:1,
+ back:h=>`<path d="M-54 -14C-58 -60 -26 -68 0 -68S58 -60 54 -14L62 128C40 140 -40 140 -62 128Z" fill="${h}"/>`,
+ front:h=>`<path d="M-50 4C-56 -48 -28 -64 0 -64S56 -48 50 4C46 -12 42 -22 38 -28L-38 -28C-42 -22 -46 -12 -50 4Z" fill="${h}"/><path d="M-46 -38C-30 -60 30 -60 46 -38" stroke="#e8445f" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ top:'#ffffff',wear:'aodai'},
+{n:'Bạn nữ tóc ngắn đeo kính, áo yếm tím',bg:'#d6cbf4',sk:'#fbdcc2',h:'#3a2018',w:58,g:1,
+ back:h=>`<path d="M-58 34C-66 -44 -36 -68 0 -68S66 -44 58 34C48 42 38 42 32 38L-32 38C-38 42 -48 42 -58 34Z" fill="${h}"/>`,
+ front:h=>`<path d="M-50 6C-56 -46 -28 -64 0 -64S56 -46 50 6C46 -10 42 -18 38 -24C16 -20 -2 -26 -14 -38C-18 -28 -30 -22 -40 -20C-46 -12 -48 -4 -50 6Z" fill="${h}"/>`,
+ top:'#fff3d6',wear:'yem',yc:'#7a4cc2',glass:'#c4305c'},
+{n:'Bạn nữ tóc bông xù, da ngăm, đầm vàng',bg:'#a9dccf',sk:'#7a4a30',h:'#1a1110',w:62,g:1,
+ back:h=>[[-52,-18,28],[-50,-48,28],[-26,-70,29],[4,-76,30],[32,-66,29],[52,-44,28],[53,-14,27],[-50,12,20],[50,14,20]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${h}"/>`).join(''),
+ front:h=>`<path d="M-49 -8C-46 -44 -24 -54 0 -54S46 -44 49 -8C42 -26 34 -32 24 -36C8 -30 -8 -30 -24 -36C-34 -32 -42 -26 -49 -8Z" fill="${h}"/><path d="M34 -62c10-14 24-8 18 4c12 4 8 18-6 14c-4 12-18 8-16-4c-12-2-10-16 4-14z" fill="#ff7aa2"/><circle cx="42" cy="-52" r="5" fill="#ffe27a"/>`,
+ top:'#ffc93c',wear:'dress',ring:'#f4b400'},
+{n:'Bạn nữ đội khăn trùm xanh, áo hồng',bg:'#f6dcae',sk:'#dba273',h:'#1f8f98',w:62,g:1,scarfHead:1,top:'#f08fa6',wear:'plain'},
+{n:'Bạn nữ má phúng phính, tóc hai búi, đeo máy trợ thính',bg:'#c4d8f7',sk:'#eebb8c',h:'#2a1a16',w:76,fx:55,g:1,
+ back:h=>`<circle cx="-42" cy="-60" r="21" fill="${h}"/><circle cx="42" cy="-60" r="21" fill="${h}"/><path d="M-30 -52l-10 6M30 -52l10 6" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/>`,
+ front:h=>`<path d="M-55 0C-60 -46 -30 -62 0 -62S60 -46 55 0C50 -16 44 -24 38 -28C26 -20 10 -20 0 -30C-10 -20 -26 -20 -38 -28C-44 -24 -50 -16 -55 0Z" fill="${h}"/>`,
+ top:'#fff',wear:'yem',yc:'#e04434',freck:1,aid:1}];
+function avSvg(i,pose){const a=AV[i],s=a.sk,fx=a.fx||49,fy=52,w=a.w,dk='rgba(70,25,10,.22)';let o='';
+const body=`M-${w} 210C-${w} 128 -${w-8} 98 -36 86L-15 76L15 76L36 86C${w-8} 98 ${w} 128 ${w} 210Z`,id='av'+i+(pose?'p':'')+(avSvg.k=(avSvg.k||0)+1);
+const arm=(d,c,wd)=>`<path d="${d}" stroke="${c}" stroke-width="${wd}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,bare=['jersey','dress'].includes(a.wear),slv=a.wear==='yem'?a.top:a.top;
+if(a.back)o+=a.back(a.h);if(a.scarfHead)o+=`<path d="M-60 -6C-62 -62 -30 -74 0 -74S62 -62 60 -6C62 40 70 76 80 104L-80 104C-70 76 -62 40 -60 -6Z" fill="#17747c"/>`;
+if(pose)o+=`<path d="M-${w-20} 104C-${w+16} 100 -${w+50} 120 -${w+88} 150L-${w+88} 236C-${w+40} 200 -${w+8} 190 -${w-22} 176Z" fill="${bare?s:slv}" stroke="${dk}" stroke-width="2"/>`;
+o+=`<clipPath id="${id}"><path d="${body}"/></clipPath><path d="M-16 40h32v44q-16 14 -32 0z" fill="${s}"/><path d="M-16 50q16 14 32 0v10q-16 14 -32 0z" fill="${dk}"/>`;
+let c=`<path d="${body}" fill="${a.wear==='jersey'||a.wear==='dress'?s:a.top}"/>`;
+if(a.wear==='scarf')c+=`<path d="M-18 74L0 96L18 74L28 84L10 108L-10 108L-28 84Z" fill="#fff" stroke="#d5dbe2" stroke-width="2"/><path d="M0 100V210" stroke="#d5dbe2" stroke-width="2"/><path d="M-30 80Q0 108 30 80L26 94L7 108L20 152L3 142L0 116L-3 142L-20 152L-7 108L-26 94Z" fill="#d8202b"/><circle cy="108" r="8" fill="#b5141f"/>`;
+if(a.wear==='stripe')c+=[104,132,160,188].map(y=>`<path d="M-100 ${y}Q0 ${y+16} 100 ${y}" stroke="#fff" stroke-width="11" fill="none"/>`).join('')+`<path d="M-22 78Q0 98 22 78" stroke="#d1860f" stroke-width="7" fill="none"/>`;
+if(a.wear==='hood')c+=`<path d="M-46 88C-34 66 34 66 46 88C30 112 -30 112 -46 88Z" fill="#0d7a6f"/><path d="M-17 74q17 20 34 0l0 8q-17 18 -34 0z" fill="${s}"/><path d="M-16 100v34M16 100v34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+if(a.wear==='jersey')c+=`<path d="M-34 84C-40 120 -46 150 -44 210H44C46 150 40 120 34 84L22 80Q0 122 -22 80Z" fill="${a.top}"/><path d="M-22 80Q0 122 22 80" stroke="#fff" stroke-width="5" fill="none"/><path d="M-10 134h16l-10 34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+if(a.wear==='ran'){c+=`<path d="M0 92V210" stroke="#3f2617" stroke-width="3"/>`+[124,152,180].map(y=>`<circle cy="${y}" r="4" fill="#e9d6b4"/>`).join('')+`<g><path d="M-42 82C-20 72 20 72 42 82C40 102 20 116 0 116S-40 102 -42 82Z" fill="#fff"/><path d="M8 108L34 176L8 184L-6 112Z" fill="#fff"/><g stroke="#1b1b1d" stroke-width="3.4" fill="none"><path d="M-40 88Q0 106 40 88M-36 98Q0 116 36 98M-28 78V108M-14 76V114M0 76V116M14 76V114M28 78V108M0 126L20 119M4 142L26 134M8 158L31 150M12 174L34 166M2 112L18 180M12 110L28 176"/></g></g>`}
+if(a.wear==='aodai')c+=`<path d="M-20 62h40v18q-20 14 -40 0z" fill="#fff" stroke="#d9dce6" stroke-width="2"/><path d="M4 86C20 100 34 116 40 150" stroke="#d9dce6" stroke-width="2.5" fill="none"/>`+[[-24,130],[-10,152],[-30,168],[8,176]].map(p=>`<g transform="translate(${p})"><circle r="7" fill="#f7a8ba"/><circle r="2.6" fill="#ffd54f"/></g>`).join('');
+if(a.wear==='yem')c+=`<path d="M-20 76Q0 100 20 76" stroke="${dk}" stroke-width="4" fill="none"/><path d="M-32 210V126Q0 116 32 126V210Z" fill="${a.yc}"/><path d="M-28 128L-34 84M28 128L34 84" stroke="${a.yc}" stroke-width="12"/><circle cx="-28" cy="132" r="5" fill="#ffd54f"/><circle cx="28" cy="132" r="5" fill="#ffd54f"/>`;
+if(a.wear==='dress')c+=`<path d="M-38 90C-44 130 -60 170 -60 210H60C60 170 44 130 38 90L22 82Q0 112 -22 82Z" fill="${a.top}"/>`+[[-22,130],[10,122],[-4,156],[26,154],[-30,176],[14,184]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="#fff"/>`).join('');
+o+=`<g clip-path="url(#${id})">${c}</g>`;
+if(a.hat)o+=`<path d="M-46 -20C-60 40 -30 62 0 64S60 40 46 -20" stroke="#d6518a" stroke-width="4" fill="none"/>`;
+o+=`<g>${a.scarfHead?'':`<ellipse cx="${-fx}" cy="6" rx="9" ry="12" fill="${s}"/><ellipse cx="${fx}" cy="6" rx="9" ry="12" fill="${s}"/><path d="M${-fx-3} 2q-3 5 1 9M${fx+3} 2q3 5 -1 9" stroke="${dk}" stroke-width="2.5" fill="none"/>`}
+<path d="M${-fx} -8C${-fx} -68 ${fx} -68 ${fx} -8C${fx} 30 ${fx*.56} ${fy+4} 0 ${fy+4}S${-fx} 30 ${-fx} -8Z" fill="${s}"/>`;
+o+=`<ellipse cx="${-fx*.62}" cy="20" rx="10" ry="6.5" fill="#ff6b5e" opacity=".32"/><ellipse cx="${fx*.62}" cy="20" rx="10" ry="6.5" fill="#ff6b5e" opacity=".32"/>`;
+if(a.freck)o+=[[-30,12],[-23,16],[-34,19],[30,12],[23,16],[34,19]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.8" fill="#a85d34" opacity=".75"/>`).join('');
+const eye=(x,wk)=>wk?`<path d="M${x-9} 3q9 -10 18 0" stroke="#2a1713" stroke-width="4.5" fill="none" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="0" rx="7" ry="8.8" fill="#2a1713"/><circle cx="${x+2.4}" cy="-3.4" r="2.8" fill="#fff"/><circle cx="${x-2.4}" cy="3.6" r="1.4" fill="#fff" opacity=".8"/>`+(a.g?`<path d="M${x-7} -5l${-4} -4M${x+7} -5l4 -4" stroke="#2a1713" stroke-width="2.6" stroke-linecap="round"/>`:'');
+o+=eye(-20)+eye(20,pose)+`<path d="M-29 -17q9 -6 18 -1M29 -17q-9 -6 -18 -1" stroke="${a.scarfHead?'#2a1713':a.h}" stroke-width="${a.g?3.2:4.6}" fill="none" stroke-linecap="round"/><path d="M-4 13q4 4 8 0" stroke="${dk}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+o+=`<path d="M-15 24Q0 28 15 24Q13 43 0 43S-15 43 -15 24Z" fill="#8a2430"/><path d="M-12.5 25.4Q0 28.6 12.5 25.4L11.5 30Q0 32 -11.5 30Z" fill="#fff"/><path d="M-8 40Q0 33 8 40Q0 45 -8 40Z" fill="#f2797c"/></g>`;
+if(a.scarfHead)o+=`<path fill-rule="evenodd" d="M-58 -4C-60 -58 -30 -72 0 -72S60 -58 58 -4C58 40 46 66 34 78C50 88 62 100 66 122C30 142 -30 142 -66 122C-62 100 -50 88 -34 78C-46 66 -58 40 -58 -4ZM-44 -4C-44 30 -24 54 0 54S44 30 44 -4C44 -34 26 -46 0 -46S-44 -34 -44 -4Z" fill="${a.h}"/><path d="M-30 82C-8 98 18 96 38 84M-46 106C-14 122 22 120 50 104" stroke="#17747c" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="33" cy="80" r="5" fill="#ffd54f"/>`;
+else o+=a.front(a.h);
+if(a.hat)o+=`<path d="M-88 -22L0 -98L88 -22Q0 -2 -88 -22Z" fill="#ecd59b"/><path d="M-66 -36Q0 -20 66 -36M-46 -54Q0 -42 46 -54M-26 -72Q0 -65 26 -72" stroke="#c9a860" stroke-width="2.6" fill="none"/><path d="M-88 -22Q0 -2 88 -22" stroke="#b8934a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+if(a.glass)o+=`<g fill="#ffffff30" stroke="${a.glass}" stroke-width="4"><circle cx="-20" cy="1" r="15.5"/><circle cx="20" cy="1" r="15.5"/><path d="M-5 -1q5 -4 10 0M-35 -2L${-fx} -5M35 -2L${fx} -5" fill="none"/></g>`;
+if(a.patch)o+=`<g transform="translate(1 11) rotate(-10)"><rect x="-13" y="-4.5" width="26" height="9" rx="4.5" fill="#f2b27e" stroke="#c9824c" stroke-width="1.4"/><rect x="-4.5" y="-4.5" width="9" height="9" fill="#ffdcb8"/></g>`;
+if(a.phones)o+=`<path d="M-54 0C-60 -92 60 -92 54 0" stroke="#fff" stroke-width="9" fill="none"/><path d="M-54 0C-60 -92 60 -92 54 0" stroke="${a.phones}" stroke-width="5" fill="none"/><rect x="-65" y="-12" width="18" height="36" rx="9" fill="${a.phones}"/><rect x="47" y="-12" width="18" height="36" rx="9" fill="${a.phones}"/>`;
+if(a.ring)o+=`<circle cx="${-fx-2}" cy="24" r="6" stroke="${a.ring}" stroke-width="3.5" fill="none"/><circle cx="${fx+2}" cy="24" r="6" stroke="${a.ring}" stroke-width="3.5" fill="none"/>`;
+if(a.aid)o+=`<path d="M${-fx-6} -6c-9 4 -9 20 1 22" stroke="#4fb3e8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M${-fx-3} 16q6 2 6 -6" stroke="#cfeaf8" stroke-width="3" fill="none"/>`;
+if(pose){const x=w+20;o+=arm(`M${w-16} 122L${w+14} 172L${x} 96`,dk,31)+arm(`M${w-16} 122L${w+14} 172L${x} 96`,s,27)+(bare?'':arm(`M${w-16} 122L${w+14} 172L${w+17} 138`,slv==='#ffffff'||slv==='#fff'?'#eef1f5':slv,34))
++`<g transform="translate(${x} 72) rotate(8)"><g stroke="${dk}" stroke-width="2" fill="${s}"><rect x="-13" y="-52" width="12" height="50" rx="6" transform="rotate(-12 -7 -2)"/><rect x="2" y="-52" width="12" height="50" rx="6" transform="rotate(14 8 -2)"/><rect x="-17" y="-13" width="34" height="34" rx="13"/><path d="M-15 8q14 -14 26 -4q4 6 -2 10q-10 2 -18 2z"/></g></g>`}
+return o}
+const avPic=i=>`<svg viewBox="-100 -104 200 200" style="background:${AV[i].bg}" aria-hidden="true">${avSvg(i)}</svg>`;
+// ---- màn nhập tên, lớp, chọn nhân vật
+const KP='banhmi-hs-v1';let me=null;
+try{const o=JSON.parse(localStorage.getItem(KP)||'null');if(o&&o.n&&o.c&&AV[o.a])me=o}catch(e){}
+document.body.insertAdjacentHTML('beforeend','<div id="jn" hidden></div><div id="sf" hidden></div>');
+$('#wal .wr').insertAdjacentHTML('afterbegin','<button id="me" type="button" aria-label="Đổi tên hoặc nhân vật"></button>');$('#me').onclick=()=>openJ();
+function meShow(){$('#me').innerHTML=me?avPic(me.a):'';}
+function openJ(){let a=me?me.a:-1;const z=$('#jn');z.hidden=false;
+z.innerHTML=`<form class="rvc" role="dialog" aria-label="Thông tin học sinh" novalidate><p class="jt">Chào bạn! Vào tiệm bánh mì nào</p><div class="jr"><div><label class="jl" for="jten" style="display:block;margin-top:0">Họ và tên</label><input id="jten" maxlength="30" autocomplete="off" placeholder="Ví dụ: Minh Anh"></div><div><label class="jl" for="jlop" style="display:block;margin-top:0">Lớp</label><input id="jlop" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="8D"></div></div><p class="jl">Chọn nhân vật của bạn</p><div class="jg">${AV.map((v,i)=>`<button type="button" data-i="${i}" aria-label="${v.n}" title="${v.n}" style="background:${v.bg}">${avPic(i)}</button>`).join('')}</div><div id="jm" role="status"></div><button class="qn" id="jgo" style="margin-top:6px">${me?'Lưu':'Vào chơi'}</button></form>`;
+if(me){$('#jten').value=me.n;$('#jlop').value=me.c}
+const mark=()=>z.querySelectorAll('.jg button').forEach((b,i)=>{b.classList.toggle('on',i===a);b.setAttribute('aria-pressed',i===a)});mark();
+z.querySelectorAll('.jg button').forEach(b=>b.onclick=()=>{a=+b.dataset.i;mark();audioInit();sfx('pop');$('#jm').textContent=''});
+z.querySelector('form').onsubmit=e=>{e.preventDefault();const n=$('#jten').value.trim().replace(/\s+/g,' '),c=$('#jlop').value.trim().toUpperCase();
+if(!n||!c||a<0){$('#jm').textContent=!n?'Bạn nhập tên nhé!':!c?'Bạn nhập lớp nhé!':'Bạn chọn một nhân vật nhé!';sfx('plop');if(!n)$('#jten').focus();else if(!c)$('#jlop').focus();return}
+me={n,c,a};try{localStorage.setItem(KP,JSON.stringify(me))}catch(e){}z.hidden=true;document.activeElement&&document.activeElement.blur();sfx('ding');meShow();money()}}
+{const m0=money,r0=resetAll,c0=cap,b0=ACT.bite;
+money=()=>{m0();if(me){const w=$('#wn'),t=w.textContent;w.innerHTML='<i></i><br><span></span>';w.firstChild.textContent=me.n+' · '+me.c;w.lastChild.textContent=t}};
+resetAll=()=>{if(busy)return;r0();me=null;try{localStorage.removeItem(KP)}catch(e){}openJ()};
+// ---- mở bánh ở bàn rồi chụp selfie
+cap=()=>{if(phase==='serve'){const op=lid<0&&!bites;TXT.serve=op?['Bánh đẹp quá, chụp selfie khoe với cả lớp nào!',[['📸 Chụp selfie','selfie'],['Úp bánh lại','opn']]]:
+[bites?'Ngon không nào? Cắn tiếp hoặc nhấp một ngụm nhé':'Mở bánh ra để chụp selfie trước khi ăn nhé',[bites?0:['Mở bánh ra','opn'],['Cắn một miếng','bite'],drinkOn?['Nhấp một ngụm','sip']:0,['Đánh giá quán','review'],['Làm lại từ đầu','restart']].filter(Boolean)]}c0()};
+ACT.opn=()=>{if(phase!=='serve'||bites)return;sfx('whoosh');lidTo(lid<0?1:-1);cap()};
+ACT.bite=()=>{if(phase==='serve'&&lid<0){lidTo(1);cap();return}b0()};
+ACT.selfie=()=>openSf()}
+// ---- khung hình selfie 600 x 720
+function sfScene(defs){const q=PL[plate],pa=AS[q[1]],tc=[['#f1ece0','#cdc5b1'],['#d2a46c','#9b6b3a'],['#e41b1b','#b30f0f']][tbl],g=$('#fill').cloneNode(true);
+[...g.children].forEach(n=>{if(n.dataset.x!==undefined){n.removeAttribute('style');n.setAttribute('transform',`translate(${n.dataset.x} ${n.dataset.y}) rotate(${n.dataset.r})`)}});
+const hr=i=>$(i).getAttribute('href'),im=(h)=>`<image href="${h}" x="-150" y="-60.8" width="300" height="121.6"/>`,bx=drinkOn?222:300,pw=drinkOn?410:450,ph=pw/pa.a*.62;
+let s='';if(defs){s+='<defs>';['cup','ice','straw','phC','fTex','bTex'].forEach(k=>s+=`<image id="a_${k}" href="${AS[k].s}" width="100" height="${(100/AS[k].a).toFixed(2)}"/>`);s+=['#pateP','#cb','#cupClip','#iceClip'].map(k=>$(k).outerHTML).join('')+'</defs>'}
+s+=`<rect width="600" height="720" fill="#ffe9b8"/><path d="M0 330H600V560H0Z" fill="#8fd0c4"/><path d="M0 326H600V338H0Z" fill="#fff6df"/>`
++`<g><rect x="34" y="128" width="112" height="140" rx="8" fill="#fff6df"/><rect x="44" y="138" width="92" height="120" rx="4" fill="#a8dcf0"/><path d="M44 230q22 -34 46 -8q18 -26 46 4v32h-92z" fill="#6bb36a"/><path d="M90 138V258M44 198H136" stroke="#fff6df" stroke-width="7"/></g>`
++`<g><path d="M462 214H586" stroke="#a36a3a" stroke-width="10" stroke-linecap="round"/><path d="M484 208v-28q14 -8 28 0v28z" fill="#e8743b"/><path d="M498 178q-22 -34 -30 -14q14 0 30 14q-6 -40 6 -40q6 18 -6 40q18 -34 32 -18q-16 2 -32 18z" fill="#3f9b54"/><rect x="532" y="172" width="16" height="36" rx="4" fill="#c4161c"/><rect x="536" y="160" width="8" height="14" rx="3" fill="#2f9a48"/><rect x="556" y="176" width="16" height="32" rx="4" fill="#3b2012"/><rect x="560" y="164" width="8" height="14" rx="3" fill="#c4161c"/></g>`
++[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*75} 0H${i*75+75}V62a37.5 30 0 0 1 -75 0Z" fill="${i%2?'#fff':'#d8202b'}"/>`).join('')+'<path d="M0 0H600V12H0Z" fill="#a8141d"/>';
+s+=`<g transform="translate(${drinkOn?278:290} 292) scale(1.92)">${avSvg(me?me.a:0,1)}</g>`;
+s+=`<path d="M-10 540Q300 508 610 540V730H-10Z" fill="${tc[0]}"/><path d="M-10 540Q300 508 610 540" stroke="${tc[1]}" stroke-width="7" fill="none"/>`;
+const by=628;s+=`<ellipse cx="${bx+6}" cy="${by+16}" rx="${pw*.5}" ry="${ph*.5}" fill="#000" opacity=".2"/><image href="${pa.s}" x="${bx-pw/2}" y="${by-ph/2}" width="${pw}" height="${ph}" preserveAspectRatio="none"/>`;
+s+=`<g transform="translate(${bx} ${by+16}) scale(${drinkOn?1.06:1.18} ${drinkOn?.82:.9}) rotate(-3)"><g transform="translate(0 -59) scale(1 -1) translate(0 59)">${im(hr('#topImg'))}</g>${im(hr('#botImg'))}<g clip-path="url(#cb)">${g.innerHTML}</g></g>`;
+if(drinkOn){const h=262,w=h*AS.cup.a;s+=`<ellipse cx="${504+w*.1}" cy="700" rx="${w*.5}" ry="13" fill="#000" opacity=".25"/><g transform="translate(${504-w/2} ${702-h})">${cupSvg({...drkBase,straw:1},h)}</g>`}
+return s}
+function openSf(){if(phase!=='serve'||!$('#sf').hidden)return;const z=$('#sf');z.hidden=false;sfx('tick');
+z.innerHTML='<div class="sfc" role="dialog" aria-label="Chụp selfie"><div id="sfv"></div><div id="sft" role="status">Cười tươi lên nào!</div><div class="sfb" id="sfb"></div></div>';
+const btn=l=>{$('#sfb').innerHTML='';l.forEach(([t,f,p])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(p)b.className='p';b.onclick=f;$('#sfb').appendChild(b)})};
+const close=()=>{z.hidden=true;z.innerHTML='';sfx('tick')};
+const live=()=>{$('#sfv').innerHTML=`<svg viewBox="0 0 600 720">${sfScene()}</svg>`;$('#sft').textContent='Cười tươi lên nào!';btn([['Đóng',close],['📸 Chụp',shoot,1]])};
+const shoot=()=>{$('#sfb').querySelectorAll('button').forEach(b=>b.disabled=true);$('#sfv').insertAdjacentHTML('beforeend','<div id="sfn">3</div>');sfx('tick');let n=3;const ready=sfPhoto();
+const t=setInterval(async()=>{n--;if(z.hidden||!$('#sfn')){clearInterval(t);return}if(n){$('#sfn').textContent=n;sfx('tick');return}clearInterval(t);const u=await ready;if(z.hidden)return;$('#sfn').remove();tone(1800,700,.06,.2,'square');burst(3000,.09,.3);
+if(u){$('#sfv').innerHTML='';const i=new Image();i.src=u;i.alt=`Ảnh selfie của ${me.n}, lớp ${me.c}`;$('#sfv').appendChild(i)}const v=$('#sfv');v.classList.remove('fl');void v.offsetWidth;v.classList.add('fl');
+$('#sft').textContent=u?'Nhấn giữ vào ảnh (điện thoại) hoặc bấm chuột phải (máy tính) để lưu ảnh':'Đã chụp xong! Bạn chụp màn hình để lưu ảnh nhé';btn([['Chụp lại',()=>{sfx('tick');live()}],['Xong, ăn thôi!',close,1]])},700)};
+live()}
+// Ghép ảnh thành tấm hình có khung trắng, tên, lớp và kết quả
+async function sfPhoto(){try{const src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="720" viewBox="0 0 600 720">${sfScene(1).replace(/&nbsp;/g,' ')}</svg>`),i=new Image();await new Promise((r,j)=>{i.onload=r;i.onerror=j;i.src=src;setTimeout(j,9000)});
+const c=document.createElement('canvas');c.width=1000;c.height=1330;const x=c.getContext('2d'),draw=()=>{x.fillStyle='#fff';x.fillRect(0,0,1000,1330);x.drawImage(i,40,40,920,1104)};draw();await new Promise(r=>setTimeout(r,350));draw();
+x.textBaseline='alphabetic';const T=(t,y,px,f,col)=>{do{x.font=`${f.replace('#',px)}`;px-=2}while(x.measureText(t).width>900&&px>20);x.fillStyle=col;x.textAlign='center';x.fillText(t,500,y)};
+T(`${me.n} · Lớp ${me.c}`,1226,60,"800 #px 'Baloo 2','Be Vietnam Pro',sans-serif",'#7a2217');T(`Đúng ${okQ.length}/${QS.length} câu, kiếm được ${vnd(okQ.length*QPAY)}`,1288,36,"600 #px 'Be Vietnam Pro',sans-serif",'#3a2a22');
+return c.toDataURL('image/jpeg',.88)}catch(e){return null}}
+meShow();if(!me)openJ();
 noDrink();
 drawPlate();upd();resetCut();setPhase('cut');
 </script>
